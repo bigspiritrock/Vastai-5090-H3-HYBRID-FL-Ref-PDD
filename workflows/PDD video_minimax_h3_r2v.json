@@ -1432,16 +1432,16 @@
         }
       }
     },
-    {
+   {
       "id": 148,
-      "type": "PathchSageAttentionKJ",
+      "type": "ModelAttentionBackend",
       "pos": [
         -279.17624961556214,
         4708.768533626201
       ],
       "size": [
         270,
-        82
+        58
       ],
       "flags": {},
       "order": 25,
@@ -1455,7 +1455,7 @@
       ],
       "outputs": [
         {
-          "name": "MODEL",
+          "name": "model",
           "type": "MODEL",
           "links": [
             295
@@ -1463,15 +1463,15 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "PathchSageAttentionKJ"
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ModelAttentionBackend"
       },
       "widgets_values": [
-        "auto",
-        false
+        "comfy kitchen attention"
       ],
       "widgets_values_named": {
-        "sage_attention": "auto",
-        "allow_compile": false
+        "attention": "comfy kitchen attention"
       }
     },
     {
