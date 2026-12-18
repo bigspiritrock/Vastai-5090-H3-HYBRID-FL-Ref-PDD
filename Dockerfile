@@ -2,13 +2,12 @@
 FROM vastai/pytorch:2.10.0-cuda-13.0.3-24.04-2026-11-20
 
 LABEL org.opencontainers.image.source="https://github.com/vastai/"
-LABEL org.opencontainers.image.description="ComfyUI v0.46.0 with MiniMax H3 (INT8 pruned Ref2VA + 8-step PDD + FP16 Video VAE), SageAttention 2.2.0, and Triton for RTX 4090/5090 on Vast.ai"
+LABEL org.opencontainers.image.description="ComfyUI v0.46.0 with MiniMax H3 (NVFP4 pruned Ref2VA + 8-step PDD + FP16 Video VAE) and comfy-kitchen for RTX 5090 on Vast.ai"
 LABEL maintainer="comfyui-minimax-h3"
 
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
 
 ARG COMFYUI_VERSION="v0.46.0"
-ARG SAGE_WHEEL_URL="https://github.com/kodxana/runpod-sageattention/releases/download/0.1.1/sageattention-2.2.0+torch2.10.0.cu130.sm90fix1-cp312-cp312-linux_x86_64.whl"
 ARG H3_GRID_URL="https://raw.githubusercontent.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo/a7624b4c00626a8ae7e78860769389d706565190/h3_silu_temb_grid.safetensors"
 ARG H3_GRID_FALLBACK_URL="https://huggingface.co/deAPI-ai/minimax-h3-33b-int8/resolve/main/loras/h3_silu_temb_grid.safetensors"
 ARG H3_GRID_SHA256="30eb3c2cc7fb6b470d9717ff840d359313ac27cd64b705e32da1baa10f72d6a8"
@@ -40,7 +39,7 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Install ComfyUI v0.46.0 + custom nodes + Triton + premade SageAttention wheel into /venv/main
+# Install ComfyUI v0.46.0 (includes comfy-kitchen) + custom nodes into /venv/main
 RUN . /venv/main/bin/activate && \
     torch_version_pre="$(python -c 'import torch; print(torch.__version__)')" && \
     echo "Base PyTorch version: ${torch_version_pre}" && \
@@ -65,22 +64,12 @@ RUN . /venv/main/bin/activate && \
     fi && \
     git clone --depth 1 https://github.com/kijai/ComfyUI-KJNodes.git && \
     ${PIP_CMD} -c /tmp/torch-constraints.txt -r ComfyUI-KJNodes/requirements.txt && \
-    if ! python -c "import triton; print('Existing Triton:', triton.__version__)" >/dev/null 2>&1; then \
-        ${PIP_CMD} -c /tmp/torch-constraints.txt triton; \
-    fi && \
-    SAGE_WHL="/tmp/$(basename "${SAGE_WHEEL_URL}")" && \
-    curl -fSL "${SAGE_WHEEL_URL}" -o "${SAGE_WHL}" && \
-    if command -v uv >/dev/null 2>&1; then \
-        uv pip install --no-cache --no-deps "${SAGE_WHL}"; \
-    else \
-        python -m pip install --no-cache-dir --no-deps "${SAGE_WHL}"; \
-    fi && \
-    rm -f "${SAGE_WHL}" /tmp/torch-constraints.txt && \
+    rm -f /tmp/torch-constraints.txt && \
     torch_version_post="$(python -c 'import torch; print(torch.__version__)')" && \
     [ "${torch_version_pre}" = "${torch_version_post}" ] || { \
         echo "ERROR: PyTorch changed from ${torch_version_pre} to ${torch_version_post}"; exit 1; \
     } && \
-    python -c "import torch, triton, comfy_kitchen, importlib.metadata as m; print('torch:', torch.__version__, 'cuda:', torch.version.cuda, 'triton:', triton.__version__, 'comfy-kitchen:', m.version('comfy-kitchen'), 'sageattention:', m.version('sageattention'))"
+    python -c "import torch, comfy_kitchen, importlib.metadata as m; print('torch:', torch.__version__, 'cuda:', torch.version.cuda, 'comfy-kitchen:', m.version('comfy-kitchen'))"
 
 # Bake small required assets (AdaLN grid for PDD LoRA on pruned H3 + workflow sample input PNGs)
 RUN mkdir -p \
@@ -113,5 +102,3 @@ RUN chmod +x \
     if command -v env-hash >/dev/null 2>&1; then env-hash > /.env_hash; fi
 
 EXPOSE 1111 8080 8188 8384 18188
-
-EXPOSE 8188 18188
