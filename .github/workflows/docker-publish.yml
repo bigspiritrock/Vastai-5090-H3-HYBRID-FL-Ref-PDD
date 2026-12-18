@@ -34,10 +34,10 @@ jobs:
           if [ -n "${DOCKERHUB_USERNAME}" ] && [ -n "${DOCKERHUB_TOKEN}" ]; then
             OWNER="$(printf '%s' "${DOCKERHUB_USERNAME}" | tr '[:upper:]' '[:lower:]')"
             echo "can_push=true" >> "${GITHUB_OUTPUT}"
-            echo "image=${OWNER}/comfyui-minimax-h3:vast-comfyui-cu130-pt2.10-4090" >> "${GITHUB_OUTPUT}"
+            echo "image=${OWNER}/comfyui-minimax-h3:vast-comfyui-cu130-pt2.10-5090" >> "${GITHUB_OUTPUT}"
           else
             echo "can_push=false" >> "${GITHUB_OUTPUT}"
-            echo "image=local/comfyui-minimax-h3:vast-comfyui-cu130-pt2.10-4090" >> "${GITHUB_OUTPUT}"
+            echo "image=local/comfyui-minimax-h3:vast-comfyui-cu130-pt2.10-5090" >> "${GITHUB_OUTPUT}"
           fi
 
       - name: Set up Docker Buildx
