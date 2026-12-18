@@ -205,11 +205,11 @@ download_file() {
     fi
 }
 
-# 1. Diffusion model: MiniMax H3 Ref2VA INT8 pruned ConvRot (~20.97 GB)
+# 1. Diffusion model: MiniMax H3 Ref2VA NVFP4 pruned (~12.5 GB / 11.67 GiB, Blackwell / RTX 5090)
 download_file \
-    "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors" \
-    "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors" \
-    19000000000
+    "https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4/resolve/main/minimax_h3_ref2va_pruned_nvfp4.safetensors" \
+    "diffusion_models/minimax_h3_ref2va_pruned_nvfp4.safetensors" \
+    11500000000
 
 # 2. Text encoder: Qwen3-VL 32B NVFP4 AWQ (~15.69 GB)
 download_file \
