@@ -2,7 +2,7 @@
 FROM vastai/pytorch:2.10.0-cuda-13.0.3-24.04-2026-11-20
 
 LABEL org.opencontainers.image.source="https://github.com/vastai/"
-LABEL org.opencontainers.image.description="ComfyUI v0.46.0 with MiniMax H3 (NVFP4 pruned Ref2VA + 8-step PDD + FP16 Video VAE) and comfy-kitchen for RTX 5090 on Vast.ai"
+LABEL org.opencontainers.image.description="ComfyUI v0.46.0 with MiniMax H3 Hybrid FL2VA+Ref2VA (b20-49 NVFP4) + FL2VA 8-step PDD + FP16 Video VAE and comfy-kitchen for RTX 5090 on Vast.ai"
 LABEL maintainer="comfyui-minimax-h3"
 
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
@@ -64,6 +64,10 @@ RUN . /venv/main/bin/activate && \
     fi && \
     git clone --depth 1 https://github.com/kijai/ComfyUI-KJNodes.git && \
     ${PIP_CMD} -c /tmp/torch-constraints.txt -r ComfyUI-KJNodes/requirements.txt && \
+    git clone --depth 1 https://github.com/BigStationW/ComfyUi-MiniMax-H3-Image-And-Reference-To-Video.git && \
+    if [ -f ComfyUi-MiniMax-H3-Image-And-Reference-To-Video/requirements.txt ]; then \
+        ${PIP_CMD} -c /tmp/torch-constraints.txt -r ComfyUi-MiniMax-H3-Image-And-Reference-To-Video/requirements.txt; \
+    fi && \
     rm -f /tmp/torch-constraints.txt && \
     torch_version_post="$(python -c 'import torch; print(torch.__version__)')" && \
     [ "${torch_version_pre}" = "${torch_version_post}" ] || { \
