@@ -15,7 +15,7 @@ fi
 
 # Ensure required custom nodes exist even on a pre-existing volume
 mkdir -p "${DST_COMFY}/custom_nodes"
-for node in ComfyUI-H3-PowerLoraStack ComfyUI-KJNodes; do
+for node in ComfyUI-H3-PowerLoraStack ComfyUI-KJNodes ComfyUi-MiniMax-H3-Image-And-Reference-To-Video; do
     if [ ! -d "${DST_COMFY}/custom_nodes/${node}" ] && [ -d "${SRC_COMFY}/custom_nodes/${node}" ]; then
         echo "[h3-boot] Installing missing custom node: ${node}"
         cp -a "${SRC_COMFY}/custom_nodes/${node}" "${DST_COMFY}/custom_nodes/${node}"
