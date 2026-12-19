@@ -205,11 +205,12 @@ download_file() {
     fi
 }
 
-# 1. Diffusion model: MiniMax H3 Ref2VA NVFP4 pruned (~12.5 GB / 11.67 GiB, Blackwell / RTX 5090)
+# 1. Diffusion model: MiniMax H3 Hybrid FL2VA x Ref2VA b20-49 NVFP4 (12,528,636,800 bytes / ~11.67 GiB)
 download_file \
-    "https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4/resolve/main/minimax_h3_ref2va_pruned_nvfp4.safetensors" \
-    "diffusion_models/minimax_h3_ref2va_pruned_nvfp4.safetensors" \
-    11500000000
+    "https://huggingface.co/jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4/resolve/main/minimax_h3_hybrid_fl2va_ref2va_b20-49_nvfp4.safetensors" \
+    "diffusion_models/minimax_h3_hybrid_fl2va_ref2va_b20-49_nvfp4.safetensors" \
+    12500000000 \
+    "a577c76180bb7ffe10e1c96b486f13ea68695b259c92f6ae50b5a1be6e2ce8d9"
 
 # 2. Text encoder: Qwen3-VL 32B NVFP4 AWQ (~15.69 GB)
 download_file \
@@ -229,11 +230,12 @@ download_file \
     "vae/minimax_h3_audio_vae_fp32.safetensors" \
     500000000
 
-# 5. PDD 8-step Ref2VA LoRA (~1.66 GB)
+# 5. PDD 8-step FL2VA LoRA (1,658,719,592 bytes / ~1.66 GB)
 download_file \
-    "https://huggingface.co/aptech0081/MiniMax-H3-PDD-ComfyUI/resolve/main/minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors" \
-    "loras/minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors" \
-    1500000000
+    "https://huggingface.co/aptech0081/MiniMax-H3-PDD-ComfyUI/resolve/main/minimax_h3_fl2va_pdd_acc_8step_comfyui.safetensors" \
+    "loras/minimax_h3_fl2va_pdd_acc_8step_comfyui.safetensors" \
+    1600000000 \
+    "1dce71b90e5d993d3309474d47e414766e65dbd760f18978c399c82db5cda0ea"
 
 # 6. Small AdaLN basis grid required by H3PowerLoraStack (~5.26 MB)
 download_file \
